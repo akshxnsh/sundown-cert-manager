@@ -1,0 +1,1 @@
+Checks that SonarQube analyses pull requests on this fork. Safe to close.
