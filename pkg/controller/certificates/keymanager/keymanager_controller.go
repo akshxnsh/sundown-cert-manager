@@ -154,8 +154,7 @@ func (c *controller) ProcessItem(ctx context.Context, key types.NamespacedName) 
 		return nil
 	}
 
-	// Apply runtime defaults to apply default values that are governed by
-	// controller feature gates, such as DefaultPrivateKeyRotationPolicyAlways.
+	// Apply runtime defaults, such as the private key rotation policy.
 	// We deep copy the object to avoid mutating the client-go cache.
 	crt = crt.DeepCopy()
 	cminternal.SetRuntimeDefaults_Certificate(crt)
