@@ -27,8 +27,6 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	cainjectorbundle "github.com/cert-manager/cert-manager/internal/cainjector/bundle"
-	"github.com/cert-manager/cert-manager/internal/cainjector/feature"
-	utilfeature "github.com/cert-manager/cert-manager/pkg/util/feature"
 )
 
 // This file contains logic for dealing with injectables, such as injecting CA
@@ -93,21 +91,17 @@ func (t *mutatingWebhookTarget) AsObject() client.Object {
 
 func (t *mutatingWebhookTarget) SetCA(data []byte) {
 	for ind := range t.obj.Webhooks {
-		if utilfeature.DefaultFeatureGate.Enabled(feature.CAInjectorMerging) {
-			// If we for any reason cannot merge the certificate in, we replace it with
-			// the new certificate.
-			//
-			// This mirrors the old behavior of this function so is a reasonable
-			// fallback
-			bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Webhooks[ind].ClientConfig.CABundle, data)
-			if err != nil {
-				bundle = data
-			}
-
-			t.obj.Webhooks[ind].ClientConfig.CABundle = bundle
-		} else {
-			t.obj.Webhooks[ind].ClientConfig.CABundle = data
+		// If we for any reason cannot merge the certificate in, we replace it with
+		// the new certificate.
+		//
+		// This mirrors the old behavior of this function so is a reasonable
+		// fallback
+		bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Webhooks[ind].ClientConfig.CABundle, data)
+		if err != nil {
+			bundle = data
 		}
+
+		t.obj.Webhooks[ind].ClientConfig.CABundle = bundle
 	}
 }
 
@@ -142,21 +136,17 @@ func (t *validatingWebhookTarget) AsObject() client.Object {
 
 func (t *validatingWebhookTarget) SetCA(data []byte) {
 	for ind := range t.obj.Webhooks {
-		if utilfeature.DefaultFeatureGate.Enabled(feature.CAInjectorMerging) {
-			// If we for any reason cannot merge the certificate in, we replace it with
-			// the new certificate.
-			//
-			// This mirrors the old behavior of this function so is a reasonable
-			// fallback
-			bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Webhooks[ind].ClientConfig.CABundle, data)
-			if err != nil {
-				bundle = data
-			}
-
-			t.obj.Webhooks[ind].ClientConfig.CABundle = bundle
-		} else {
-			t.obj.Webhooks[ind].ClientConfig.CABundle = data
+		// If we for any reason cannot merge the certificate in, we replace it with
+		// the new certificate.
+		//
+		// This mirrors the old behavior of this function so is a reasonable
+		// fallback
+		bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Webhooks[ind].ClientConfig.CABundle, data)
+		if err != nil {
+			bundle = data
 		}
+
+		t.obj.Webhooks[ind].ClientConfig.CABundle = bundle
 	}
 }
 
@@ -190,21 +180,17 @@ func (t *apiServiceTarget) AsObject() client.Object {
 }
 
 func (t *apiServiceTarget) SetCA(data []byte) {
-	if utilfeature.DefaultFeatureGate.Enabled(feature.CAInjectorMerging) {
-		// If we for any reason cannot merge the certificate in, we replace it with
-		// the new certificate.
-		//
-		// This mirrors the old behavior of this function so is a reasonable
-		// fallback
-		bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Spec.CABundle, data)
-		if err != nil {
-			bundle = data
-		}
-
-		t.obj.Spec.CABundle = bundle
-	} else {
-		t.obj.Spec.CABundle = data
+	// If we for any reason cannot merge the certificate in, we replace it with
+	// the new certificate.
+	//
+	// This mirrors the old behavior of this function so is a reasonable
+	// fallback
+	bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Spec.CABundle, data)
+	if err != nil {
+		bundle = data
 	}
+
+	t.obj.Spec.CABundle = bundle
 }
 
 type apiServiceTargetPatch struct {
@@ -254,21 +240,17 @@ func (t *crdConversionTarget) SetCA(data []byte) {
 		t.obj.Spec.Conversion.Webhook.ClientConfig = &apiext.WebhookClientConfig{}
 	}
 
-	if utilfeature.DefaultFeatureGate.Enabled(feature.CAInjectorMerging) {
-		// If we for any reason cannot merge the certificate in, we replace it with
-		// the new certificate.
-		//
-		// This mirrors the old behavior of this function so is a reasonable
-		// fallback
-		bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Spec.Conversion.Webhook.ClientConfig.CABundle, data)
-		if err != nil {
-			bundle = data
-		}
-
-		t.obj.Spec.Conversion.Webhook.ClientConfig.CABundle = bundle
-	} else {
-		t.obj.Spec.Conversion.Webhook.ClientConfig.CABundle = data
+	// If we for any reason cannot merge the certificate in, we replace it with
+	// the new certificate.
+	//
+	// This mirrors the old behavior of this function so is a reasonable
+	// fallback
+	bundle, err := cainjectorbundle.AppendCertificatesToBundle(t.obj.Spec.Conversion.Webhook.ClientConfig.CABundle, data)
+	if err != nil {
+		bundle = data
 	}
+
+	t.obj.Spec.Conversion.Webhook.ClientConfig.CABundle = bundle
 }
 
 func (t *crdConversionTarget) AsApplyObject() runtime.ApplyConfiguration {
