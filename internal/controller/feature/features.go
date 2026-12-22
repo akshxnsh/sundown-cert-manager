@@ -158,23 +158,6 @@ const (
 	// and only prints a log line if added.
 	ValidateCAA featuregate.Feature = "ValidateCAA"
 
-	// Owner: @wallrj
-	// Alpha: v1.18.0
-	// Beta: v1.18.0
-	// GA: v1.20.0
-	//
-	// DefaultPrivateKeyRotationPolicyAlways change the default value of
-	// `Certificate.Spec.PrivateKey.RotationPolicy` to `Always`.
-	// Why? Because the old default (`Never`) was unintuitive and insecure. For
-	// example, if a private key is exposed, users may (reasonably) assume that
-	// re-issuing a certificate (e.g. using cmctl renew) will generate a new
-	// private key, but it won't unless the user has explicitly set
-	// rotationPolicy: Always on the Certificate resource.
-	// This feature skipped the Alpha phase and was instead introduced as a Beta
-	// feature, because it is thought be low-risk feature and because we want to
-	// accelerate the adoption of this important security feature.
-	DefaultPrivateKeyRotationPolicyAlways featuregate.Feature = "DefaultPrivateKeyRotationPolicyAlways"
-
 	// Owner: @sspreitzer, @wallrj
 	// Alpha: v1.18.1
 	// Beta: v1.18.1
@@ -241,7 +224,6 @@ var defaultCertManagerFeatureGates = map[featuregate.Feature]featuregate.Feature
 	NameConstraints:                                  {Default: true, PreRelease: featuregate.Beta},
 	OtherNames:                                       {Default: true, PreRelease: featuregate.Beta},
 	UseDomainQualifiedFinalizer:                      {Default: true, PreRelease: featuregate.GA},
-	DefaultPrivateKeyRotationPolicyAlways:            {Default: true, PreRelease: featuregate.GA},
 	ACMEHTTP01IngressPathTypeExact:                   {Default: true, PreRelease: featuregate.Beta},
 	ACMEUseARI:                                       {Default: false, PreRelease: featuregate.Alpha},
 	MLDSAPrivateKeys:                                 {Default: false, PreRelease: featuregate.Alpha},
