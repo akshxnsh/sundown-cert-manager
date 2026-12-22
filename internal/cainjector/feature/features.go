@@ -49,15 +49,6 @@ const (
 	// It is kept only for backward compatibility so existing configurations
 	// using this feature gate do not fail with an unrecognized feature gate error.
 	ServerSideApply featuregate.Feature = "ServerSideApply"
-
-	// Owner: @ThatsMrTalbot
-	// Alpha: v1.17
-	// Beta: v1.19
-	// GA: v1.21
-	//
-	// CAInjectorMerging changes the ca-injector to merge new certs in instead
-	// of replacing them outright.
-	CAInjectorMerging featuregate.Feature = "CAInjectorMerging"
 )
 
 func init() {
@@ -72,8 +63,6 @@ func init() {
 //
 // Where utilfeature is github.com/cert-manager/cert-manager/pkg/util/feature.
 var cainjectorFeatureGates = map[featuregate.Feature]featuregate.FeatureSpec{
-	CAInjectorMerging: {Default: true, PreRelease: featuregate.GA},
-
 	// NB: Deprecated + removed feature gates are kept here.
 	// `featuregate.Deprecated` exists, but will cause the featuregate library
 	// to emit its own warning when the gate is set:
