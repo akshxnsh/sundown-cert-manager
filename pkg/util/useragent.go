@@ -81,3 +81,5 @@ func (u userAgentRoundTripper) RoundTrip(req *http.Request) (*http.Response, err
 	req.Header.Set("User-Agent", u.userAgent)
 	return u.inner.RoundTrip(req)
 }
+
+// Temporary line to try the SonarQube scan on a pull request.
