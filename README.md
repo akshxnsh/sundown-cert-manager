@@ -121,3 +121,5 @@ cert-manager is loosely based upon the work of [kube-lego](https://github.com/je
 and has borrowed some wisdom from other similar projects such as [kube-cert-manager](https://github.com/PalmStoneGames/kube-cert-manager).
 
 <sub><sup>Logo design by [Zoe Paterson](https://zoepatersonmedia.com)</sup></sub>
+
+<!-- temporary scan check -->
